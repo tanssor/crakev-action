@@ -1,0 +1,20 @@
+name: "CRAKEV — EU CRA Article 14 SBOM & CISA KEV Gate"
+description: "Audit CycloneDX, SPDX, or package-lock.json against BSI TR-03183-2 minimum CRA fields and live CISA KEV in CI."
+branding:
+  icon: "lock"
+  color: "green"
+inputs:
+  file:
+    description: "Path to CycloneDX JSON, SPDX JSON, or package-lock.json"
+    required: true
+  fail_on_kev:
+    description: "Fail CI if any CISA KEV match is detected"
+    required: false
+    default: "true"
+  endpoint:
+    description: "CRAKEV API endpoint"
+    required: false
+    default: "https://crakev.tanssor.com/api/audit"
+runs:
+  using: "node20"
+  main: "index.mjs"
